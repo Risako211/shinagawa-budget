@@ -1,17 +1,41 @@
-"""data の JSON を index.html の <script id="..."> に埋め込む共通処理。"""
+"""data/*.json と検算の結果を index.html の <script id="..."> に埋め込む。
+使い方: python3 tools/embed.py（tools/check.py の最後でも呼ばれる）
+index.html はデータを埋め込んであるので、ダブルクリックでも開けます。"""
 import json
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAMES = ['rev_kan', 'rev_kou', 'rev_kikin', 'exp_kan', 'exp_kou', 'projects', 'population', 'tokkai']
 
 
-def embed(tag_id, var, obj):
+def block(tag_id, js):
+    return f'<script id="{tag_id}">{js}</script>'
+
+
+def embed(tag_id, js, html):
+    new = block(tag_id, js)
+    pat = rf'<script id="{tag_id}">.*?</script>'
+    if re.search(pat, html, flags=re.S):
+        return re.sub(pat, lambda m: new, html, count=1, flags=re.S)
+    raise SystemExit(f'index.html に <script id="{tag_id}"> が見つかりません')
+
+
+def main(checks=None):
     p = ROOT / 'index.html'
     html = p.read_text(encoding='utf-8')
-    block = f'<script id="{tag_id}">window.{var} = ' + json.dumps(obj, ensure_ascii=False) + ';</script>'
-    if f'<script id="{tag_id}">' in html:
-        html = re.sub(rf'<script id="{tag_id}">.*?</script>', lambda m: block, html, flags=re.S)
-    else:
-        html = html.replace('<script id="cmp-data">', block + '\n<script id="cmp-data">', 1)
+    data = {n: json.load(open(ROOT / 'data' / f'{n}.json', encoding='utf-8')) for n in NAMES}
+    html = embed('budget-data', 'dash._load(' + json.dumps(data, ensure_ascii=False) + ');', html)
+    if (ROOT / 'data' / 'compare.json').exists():
+        cmp = json.load(open(ROOT / 'data' / 'compare.json', encoding='utf-8'))
+        html = embed('cmp-data', 'window.KM_CMP = ' + json.dumps(cmp, ensure_ascii=False) + ';', html)
+    if checks is None and (ROOT / 'data' / 'checks.json').exists():
+        checks = json.load(open(ROOT / 'data' / 'checks.json', encoding='utf-8'))
+    if checks is not None:
+        html = embed('check-data', 'window.KM_CHECKS = ' + json.dumps(checks, ensure_ascii=False) + ';', html)
     p.write_text(html, encoding='utf-8')
+    print('index.html にデータを埋め込みました')
+
+
+if __name__ == '__main__':
+    main()
