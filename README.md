@@ -80,4 +80,3 @@ GitHub Pages で公開しています：https://risako211.github.io/shinagawa-bu
 - `index.html` と `tools/` のコード：MIT License（`LICENSE`。小諸版の著作権表示をそのまま残しています）
 - `data/`：品川区の公開資料から作成。利用時は出典（品川区「令和8年度品川区各会計予算・事項別明細書」「令和8年度 当初予算 款別予算等の主な施策」など）を明記してください。品川区ホームページの利用条件もご確認ください。
 - `vendor/d3.min.js`：ISC License（Mike Bostock）
-- `favicon.svg`・`favicon-32.png`・`apple-touch-icon.png`（作成者のイラスト）：権利は作者にあり、MIT License の対象外です
