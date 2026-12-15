@@ -40,8 +40,9 @@ for side, kan, kou in [('歳入', 'rev_kan', 'rev_kou'), ('歳出', 'exp_kan', '
     d = defaultdict(int)
     for r in D[kou]:
         d[r['kan']] += r['amount']
-    n_ok = sum(1 for r in D[kan] if d.get(r['kan'], 0) == r['amount'])
-    check(G1, f'{side}：款ごとに、項の合計＝款の金額（第1表）', n_ok, len(D[kan]), '{}款')
+    rows = [r for r in D[kan] if r['amount'] > 0]  # 0円の款（令和8年度の特別区債）は第1表に載らない
+    n_ok = sum(1 for r in rows if d.get(r['kan'], 0) == r['amount'])
+    check(G1, f'{side}：款ごとに、項の合計＝款の金額（第1表）', n_ok, len(rows), '{}款')
 kikin = s([r for r in D['rev_kikin'] if '特別会計' not in r['fund']])
 kou_kikin = next(r['amount'] for r in D['rev_kou'] if r['kou'] == '基金繰入金')
 check(G1, '基金繰入金の内訳の合計＝17款1項 基金繰入金', kikin, kou_kikin)

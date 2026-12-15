@@ -110,8 +110,7 @@ def main():
     for k in kan_list:
         for it in k['items']:
             d = it['desc']
-            # 行の折り返しでつながった ◎・○ の前に読点を補う（例：「…支援◎賃貸物件…」→「…支援、◎賃貸物件…」）
-            d = re.sub(r'([^、，,（(\s])([◎○])', r'\1、\2', d)
+            # 行の折り返しはそのままつなぐ（原文にない読点は足さない）
             it['desc'] = '' if d in ('－', '-', '―') else d
             it['new'] = '◎' in d
             it['up'] = '○' in d

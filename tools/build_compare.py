@@ -138,7 +138,7 @@ def main():
             a[k] = round(sum(v * p for v, p in vals) / sum(p for _, p in vals), 2)
         for k in RATIO:
             vals = [per[c][k] for c in ku if per[c][k] is not None]
-            a[k] = round(statistics.mean(vals), 2)
+            a[k] = round(statistics.mean(vals), 3)  # 表示で小数1桁に丸める。ここで2桁に丸めると二重の丸めになる
         a['pop'] = round(pop_sum / 23)
         avg[y] = a
         # 23区の中での順位（大きいほうから）

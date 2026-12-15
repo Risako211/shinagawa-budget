@@ -710,7 +710,7 @@
    "kensetsu_pc": 52571.27,
    "shokuin_pk": 6.35,
    "keijo": 81.77,
-   "jisshitsu_kosai": -3.05,
+   "jisshitsu_kosai": -3.048,
    "pop": 416207
   },
   "R3": {
@@ -725,8 +725,8 @@
    "kyoiku_pc": 66229.4,
    "kensetsu_pc": 52591.65,
    "shokuin_pk": 6.38,
-   "keijo": 78.1,
-   "jisshitsu_kosai": -2.98,
+   "keijo": 78.096,
+   "jisshitsu_kosai": -2.983,
    "pop": 414038
   },
   "R4": {
@@ -741,8 +741,8 @@
    "kyoiku_pc": 67764.47,
    "kensetsu_pc": 49665.04,
    "shokuin_pk": 6.35,
-   "keijo": 76.53,
-   "jisshitsu_kosai": -2.8,
+   "keijo": 76.535,
+   "jisshitsu_kosai": -2.796,
    "pop": 416053
   },
   "R5": {
@@ -757,8 +757,8 @@
    "kyoiku_pc": 69335.05,
    "kensetsu_pc": 63438.61,
    "shokuin_pk": 6.35,
-   "keijo": 76.18,
-   "jisshitsu_kosai": -2.34,
+   "keijo": 76.178,
+   "jisshitsu_kosai": -2.339,
    "pop": 419262
   },
   "R6": {
@@ -773,8 +773,8 @@
    "kyoiku_pc": 74843.05,
    "kensetsu_pc": 60097.1,
    "shokuin_pk": 6.37,
-   "keijo": 77.75,
-   "jisshitsu_kosai": -1.6,
+   "keijo": 77.748,
+   "jisshitsu_kosai": -1.604,
    "pop": 423067
   }
  },
