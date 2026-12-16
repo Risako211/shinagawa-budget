@@ -91,7 +91,6 @@ def indicators(t):
         'saishutsu_pc': pc(pick(g, r'^歳出総額')),
         'chihozei_pc': pc(pick(rv, r'^一/地方税$')),
         'kofukin_pc': pc(pick(rv, r'特別区財政調整交付金')),
-        'furusato_pc': pc(pick(rv, r'ふるさと納税')),
         'minsei_pc': pc(pick(mk, r'^三/民生費')),
         'kyoiku_pc': pc(pick(mk, r'^十/教育費')),
         'kensetsu_pc': pc(pick(se, r'^六/普通建設事業費')),
@@ -108,7 +107,7 @@ def indicators(t):
 
 RAW = ['kikin_total', 'kikin_zaicho', 'kikin_gensai', 'kikin_tokutei', 'chihosai', 'saishutsu']
 # 1人あたり（人口千人あたり）の指標：23区の平均は「23区の合計÷23区の人口」（人口で重みづけ）
-PER_CAPITA = ['kikin_pc', 'zaicho_pc', 'chihosai_pc', 'saishutsu_pc', 'chihozei_pc', 'kofukin_pc', 'furusato_pc', 'minsei_pc', 'kyoiku_pc', 'kensetsu_pc', 'shokuin_pk']
+PER_CAPITA = ['kikin_pc', 'zaicho_pc', 'chihosai_pc', 'saishutsu_pc', 'chihozei_pc', 'kofukin_pc', 'minsei_pc', 'kyoiku_pc', 'kensetsu_pc', 'shokuin_pk']
 # 比率の指標：23区の平均は単純平均
 RATIO = ['keijo', 'jisshitsu_kosai']
 
