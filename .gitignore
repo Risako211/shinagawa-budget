@@ -5,3 +5,4 @@ proto/
 tools/src/*.pdf
 tools/src/meisai.txt
 __pycache__/
+tools/_ogp_build.html

@@ -14,6 +14,7 @@
 | `vendor/d3.min.js` | 描画ライブラリ d3 v7.9.0（ISC ライセンス、`vendor/d3-LICENSE`） |
 | `data/*.json`, `data/*.csv` | ページで使っているデータ（単位：千円）。CSV は Excel でそのまま開けます |
 | `tools/` | 予算書PDFからデータを作り、検算し、`index.html` に埋め込むスクリプト |
+| `ogp.jpg` | SNSでシェアしたときに出る画像（1200×630の2倍の大きさ）。`tools/make_ogp.py` で作り直せます |
 
 ### タブ
 
@@ -55,6 +56,7 @@ python3 tools/extract_meisai.py    # → tools/src/meisai.json（款・項・財
 python3 tools/build_data.py        # → data/*.json, data/*.csv
 python3 tools/build_compare.py     # → data/compare.json, data/compare.csv（総務省のxlsxを tools/.cache/ にダウンロード）
 python3 tools/check.py             # 検算して index.html に埋め込む（合わない項目があると止まる）
+python3 tools/make_ogp.py          # → ogp.jpg（SNS用の画像。ページと同じ計算結果から作る。playwright が必要）
 ```
 
 PDFの頁の範囲（総括・歳入・歳出の位置）は `tools/extract_meisai.py` の先頭に書いてあります。別の年度や別の区で使うときは、そこと `tools/build_data.py` の合計額（`TOTAL` など）を直してください。
@@ -69,6 +71,8 @@ PDFの頁の範囲（総括・歳入・歳出の位置）は `tools/extract_meis
 
 チームみらいのデザインシステム（Webアプリ向け v0.3）のトークンに合わせた小諸版のデザインをそのまま使っています。
 
+SNS用の画像（`ogp.jpg`、元は `tools/ogp_template.html`）は、チームみらいのロゴ用ブランドカラー（ミントグリーン `#64d8c6`、グラデーション `#64d8c6`→`#bcecd3`）を使っています。
+
 ## 公開
 
 GitHub Pages で公開しています：https://risako211.github.io/shinagawa-budget/
@@ -78,5 +82,6 @@ GitHub Pages で公開しています：https://risako211.github.io/shinagawa-bu
 ## ライセンス
 
 - `index.html` と `tools/` のコード：MIT License（`LICENSE`。小諸版の著作権表示をそのまま残しています）
+- `tools/illust_risako.svg` と、`ogp.jpg` の中のイラスト：平りさこのイラストです。MIT License の対象外で、このページのSNS用画像以外には使えません。
 - `data/`：品川区の公開資料から作成。利用時は出典（品川区「令和8年度品川区各会計予算・事項別明細書」「令和8年度 当初予算 款別予算等の主な施策」など）を明記してください。品川区ホームページの利用条件もご確認ください。
 - `vendor/d3.min.js`：ISC License（Mike Bostock）
