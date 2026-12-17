@@ -1,9 +1,0 @@
-{
- "_about": "小諸市一般会計の決算剰余金のうち、地方自治法233条の2・地方財政法7条により財政調整基金に積み立てた額（千円）。キーは積み立てた年度。出典は各年9月定例会初日の総務部長による決算の説明（前年度決算の実質収支と積立額）。",
- "R2": {"amount": 280000, "kessan": "R1", "council_id": 113, "schedule_id": 2, "minute_id": 26, "src": "令和2年9月定例会 初日 総務部長"},
- "R3": {"amount": 370000, "kessan": "R2", "council_id": 119, "schedule_id": 2, "minute_id": 47, "src": "令和3年9月定例会 8月26日-01号 総務部長"},
- "R4": {"amount": 400000, "kessan": "R3", "council_id": 123, "schedule_id": 2, "minute_id": 23, "src": "令和4年9月定例会 8月26日-01号 総務部長"},
- "R5": {"amount": 500000, "kessan": "R4", "council_id": 130, "schedule_id": 2, "minute_id": 23, "src": "令和5年9月定例会 8月25日-01号 総務部長"},
- "R6": {"amount": 500000, "kessan": "R5", "council_id": 135, "schedule_id": 2, "minute_id": 35, "src": "令和6年9月定例会 8月30日-01号 総務部長"},
- "R7": {"amount": 450000, "kessan": "R6", "council_id": 140, "schedule_id": 2, "minute_id": 23, "src": "令和7年9月定例会 8月26日-01号 総務部長"}
-}

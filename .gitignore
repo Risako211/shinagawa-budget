@@ -1,3 +1,8 @@
 tools/.cache/
 .DS_Store
 proto/
+# 予算書PDFは品川区のサイトから取得（README参照）
+tools/src/*.pdf
+tools/src/meisai.txt
+__pycache__/
+tools/_ogp_build.html
