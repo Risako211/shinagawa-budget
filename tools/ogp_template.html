@@ -2,66 +2,73 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<!-- OGP画像（1200×630）の元。tools/make_ogp.py が __DATA__ を差し込んで画像にする -->
+<!-- OGP画像（1200×630）の元。tools/make_ogp.py が __DATA__ を差し込んで画像にする。
+     構成はチームみらいの「みらい まる見え政治資金」のSNS画像にそろえている -->
 <style>
-  :root { --mint: #64d8c6; --mint2: #bcecd3; --ink: #14201d; --sub: #4a5a56; --muted: #6b7a76; }
+  :root { --mint: #64d8c6; --mint2: #bcecd3; --ink: #14201d; --sub: #4a5a56; --muted: #6b7a76; --line: #e3ebe8; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body {
-    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; color: var(--ink);
-    background: linear-gradient(15deg, var(--mint) 0%, var(--mint2) 34%, #eef9f4 62%, #ffffff 100%);
-    position: relative;
-  }
-  .left { position: absolute; left: 60px; top: 50px; width: 560px; }
-  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--sub); letter-spacing: .02em; }
-  .eyebrow .ico { font-family: "Noto Color Emoji"; font-size: 26px; line-height: 1; }
-  h1 { margin-top: 18px; font-weight: 900; line-height: 1.12; letter-spacing: .01em; }
-  h1 .l1 { font-size: 60px; display: inline; padding: 0 4px;
-    background: linear-gradient(transparent 58%, rgba(100, 216, 198, .75) 58%, rgba(100, 216, 198, .75) 92%, transparent 92%); }
-  h1 .l2 { display: block; font-size: 60px; margin-top: 8px; }
-  .illust { position: absolute; left: 352px; top: 168px; width: 200px; transform: rotate(-4deg); }
-  .lead { margin-top: 26px; font-size: 29px; font-weight: 700; line-height: 1.45; }
-  .stats { margin-top: 30px; display: flex; gap: 28px; }
-  .stat b { display: block; font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
-  .stat b small { font-size: 20px; font-weight: 700; margin-left: 2px; }
-  .stat span { display: block; margin-top: 9px; font-size: 15px; font-weight: 500; color: var(--sub); white-space: nowrap; }
-  .foot { position: absolute; left: 60px; bottom: 34px; font-size: 15px; color: var(--sub); line-height: 1.6; }
-  .foot b { color: var(--ink); font-weight: 700; }
-  .chart { position: absolute; right: 40px; top: 40px; width: 540px; height: 550px;
-    background: rgba(255, 255, 255, .92); border-radius: 26px; box-shadow: 0 6px 28px rgba(20, 60, 50, .10); }
-  .chart .cap { position: absolute; left: 24px; top: 18px; font-size: 15px; font-weight: 700; color: var(--muted); }
+  body { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; color: var(--ink);
+    background: linear-gradient(15deg, var(--mint) 0%, var(--mint2) 100%); position: relative; }
+  .card { position: absolute; inset: 22px; background: #fff; border-radius: 30px; box-shadow: 0 4px 24px rgba(20, 70, 60, .12); }
+  .badge { position: absolute; left: 52px; top: 36px; width: 136px; height: 136px; border-radius: 50%;
+    background: linear-gradient(15deg, var(--mint) 0%, var(--mint2) 100%); }
+  .badge::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #eefaf6; }
+  .illust { position: absolute; left: 44px; top: 60px; width: 172px; transform: rotate(-9deg); z-index: 2; }
+  .title { position: absolute; left: 214px; top: 70px; display: flex; align-items: baseline; white-space: nowrap; }
+  .title .big { font-size: 50px; font-weight: 900; letter-spacing: .01em; line-height: 1; }
+  .title .sep { font-size: 38px; font-weight: 400; color: #9fb3ad; margin: 0 -4px 0 2px; }
+  .title .rest { font-size: 38px; font-weight: 900; }
+  .sub { position: absolute; left: 218px; top: 136px; font-size: 18px; font-weight: 700; color: var(--sub); }
+  .stats { position: absolute; right: 52px; top: 50px; display: flex; }
+  .stat { padding: 0 0 0 22px; margin-left: 22px; border-left: 2px solid var(--line); }
+  .stat .lb { font-size: 16px; font-weight: 700; color: var(--sub); display: flex; align-items: center; gap: 7px; }
+  .stat .lb i { width: 11px; height: 11px; border-radius: 3px; background: var(--mint); display: inline-block; }
+  .stat b { display: block; margin-top: 6px; font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+  .stat b small { font-size: 22px; font-weight: 800; margin-left: 3px; }
+  .chart { position: absolute; left: 50px; top: 186px; }
   svg text { font-family: "Noto Sans CJK JP", sans-serif; }
-  .nm { font-size: 14.5px; font-weight: 700; fill: var(--ink); }
-  .am { font-size: 12.5px; font-weight: 500; fill: var(--muted); }
-  .mid { font-size: 12.5px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .nm { font-size: 15px; font-weight: 700; fill: var(--ink); }
+  .am { font-size: 14px; font-weight: 500; fill: var(--muted); }
+  .mid { font-size: 13.5px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+  .legend { position: absolute; left: 52px; bottom: 44px; display: flex; gap: 18px; font-size: 14px; font-weight: 600; color: var(--sub); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .brand { position: absolute; right: 52px; bottom: 40px; display: flex; align-items: center; gap: 14px; }
+  .brand em { font-style: normal; font-size: 16px; font-weight: 600; color: var(--sub); }
+  .brand span { font-size: 14px; font-weight: 700; color: var(--sub); border: 1.5px solid #c9d6d2; border-radius: 99px; padding: 3px 10px; letter-spacing: .04em; }
 </style>
 </head>
 <body>
-  <div class="left">
-    <div class="eyebrow"><span class="ico">🏙️</span><span>令和8年度　品川区　一般会計</span></div>
-    <h1><span class="l1">まるっと予算ナビ</span><span class="l2">@品川区</span></h1>
-    <div class="lead">品川区のお金、<br>どこから来てどこへ行く？</div>
-    <div class="stats" id="stats"></div>
-  </div>
+  <div class="card"></div>
+  <div class="badge"></div>
   <img class="illust" src="illust_risako.svg" alt="">
-  <div class="foot"><b>作成：平りさこ（品川区在住）</b><br>区の公開資料をもとに個人で作成（品川区の公式サイトではありません）</div>
-  <div class="chart"><div class="cap">お金の流れ（億円）</div><svg id="sk" width="540" height="550"></svg></div>
+  <div class="title"><span class="big">まるっと予算ナビ</span><span class="sep">｜</span><span class="rest">品川区</span></div>
+  <div class="sub">令和8年度　一般会計（当初予算）</div>
+  <div class="stats" id="stats"></div>
+  <svg class="chart" id="sk"></svg>
+  <div class="legend" id="legend"></div>
+  <div class="brand"><em>品川区の公開資料をもとに個人で作成</em><span>β版・非公式</span></div>
 
 <script src="../vendor/d3.min.js"></script>
 <script>{
 const D = __DATA__;
 const s = D.summary;
-const fmt = (x) => x.toLocaleString('ja-JP', {minimumFractionDigits: 1, maximumFractionDigits: 1});
-document.getElementById('stats').innerHTML = [
-  [fmt(s.total_oku), '億円', '予算の総額'],
-  [fmt(s.per_capita_man), '万円', '区民1人あたり'],
-  [s.minsei_label, '', '福祉・子育ての民生費'],
-].map(([v, u, c]) => `<div class="stat"><b>${v}<small>${u}</small></b><span>${c}</span></div>`).join('');
+const fmt = (x, d = 1) => x.toLocaleString('ja-JP', {minimumFractionDigits: d, maximumFractionDigits: d});
+if (D.showStats) {
+  document.getElementById('stats').innerHTML = [
+    [fmt(Math.round(s.total_oku), 0), '億', '予算の総額'],
+    [fmt(s.per_capita_man), '万', '区民1人あたり'],
+  ].map(([v, u, c]) => `<div class="stat"><div class="lb"><i></i>${c}</div><b>${v}<small>${u}</small></b></div>`).join('');
+}
+const FUND_COLOR = D.fundColor;
+document.getElementById('legend').innerHTML = D.mids.map((n) => `<span><i style="background:${FUND_COLOR[n]}"></i>${n}</span>`).join('');
 
 // サンキー図（ページの図と同じつなぎ方。小さい項目は「その他」にまとめている）
-const links = D.links, FUND_COLOR = D.fundColor;
-const svg = d3.select('#sk');
-const W = 540, H = 550, padTop = 56, padBottom = 20, nodeW = 12, pad = 10, xL = 150, xR = W - 132 - nodeW, xM = (xL + xR) / 2;
+const links = D.links;
+const W = 1100, H = 318, padTop = 24, padBottom = 4, nodeW = 12, pad = 8;
+const svg = d3.select('#sk').attr('width', W).attr('height', H);
+const xL = 196, xR = W - 150 - nodeW, xM = (xL + xR) / 2;
 const left = D.left, mids = D.mids, right = D.right;
 const sumBy = (key, n) => d3.sum(links.filter((l) => l[key] === n), (l) => l.value);
 const total = d3.sum(links.filter((l) => mids.includes(l.target)), (l) => l.value);
@@ -73,7 +80,7 @@ const place = (names, col, x, val, padN) => {
   names.forEach((n) => { const h = Math.max(val(n) * k, 2); nodes[n] = {n, col, x, y, h, v: val(n), o: y, i: y}; y += h + padN; });
 };
 place(left, 0, xL, (n) => sumBy('source', n), pad);
-place(mids, 1, xM, (n) => sumBy('target', n), 22);
+place(mids, 1, xM, (n) => sumBy('target', n), 26);
 place(right, 2, xR, (n) => sumBy('target', n), pad);
 const ord = (n) => nodes[n].col * 100 + [left, mids, right][nodes[n].col].indexOf(n);
 [...links].sort((a, b) => ord(a.source) - ord(b.source) || ord(a.target) - ord(b.target)).forEach((l) => { const sN = nodes[l.source]; l.sy = sN.o; sN.o += l.value * k; });
@@ -82,29 +89,29 @@ const fundOf = (l) => (mids.includes(l.target) ? l.target : l.source);
 svg.append('g').selectAll('path').data(links).join('path')
   .attr('d', (l) => { const x0 = nodes[l.source].x + nodeW, x1 = nodes[l.target].x, xm = (x0 + x1) / 2, h = l.value * k;
     return `M${x0},${l.sy}C${xm},${l.sy} ${xm},${l.ty} ${x1},${l.ty}L${x1},${l.ty + h}C${xm},${l.ty + h} ${xm},${l.sy + h} ${x0},${l.sy + h}Z`; })
-  .attr('fill', (l) => FUND_COLOR[fundOf(l)]).attr('fill-opacity', 0.5);
+  .attr('fill', (l) => FUND_COLOR[fundOf(l)]).attr('fill-opacity', 0.45);
 const nodeColor = (n) => (nodes[n].col === 1 ? FUND_COLOR[n] : nodes[n].col === 0 ? FUND_COLOR[D.leftMain[n]] : '#33413d');
 const g = svg.append('g');
-const MIN_GAP = 36, maxY = H - 16;
+const MIN_GAP = 19;
 [0, 2].forEach((col) => {
   const ns = Object.values(nodes).filter((nd) => nd.col === col).sort((p, q) => p.y - q.y);
   ns.forEach((nd, i) => { nd.ly = nd.y + nd.h / 2; if (i && nd.ly - ns[i - 1].ly < MIN_GAP) nd.ly = ns[i - 1].ly + MIN_GAP; });
   for (let i = ns.length - 1; i >= 0; i--) {
-    const lim = i === ns.length - 1 ? maxY - 14 : ns[i + 1].ly - MIN_GAP;
+    const lim = i === ns.length - 1 ? H - 8 : ns[i + 1].ly - MIN_GAP;
     if (ns[i].ly > lim) ns[i].ly = lim;
   }
 });
 Object.values(nodes).forEach((nd) => {
   g.append('rect').attr('x', nd.x).attr('y', nd.y).attr('width', nodeW).attr('height', nd.h).attr('rx', 2).attr('fill', nodeColor(nd.n));
-  const cy = nd.ly ?? nd.y + nd.h / 2;
-  const oku = fmt(nd.v / 1e5);
-  if (nd.col === 0 || nd.col === 2) {
-    const x = nd.col === 0 ? nd.x - 9 : nd.x + nodeW + 9, anchor = nd.col === 0 ? 'end' : 'start';
-    g.append('text').attr('class', 'nm').attr('x', x).attr('y', cy - 2).attr('text-anchor', anchor).text(nd.n);
-    g.append('text').attr('class', 'am').attr('x', x).attr('y', cy + 14).attr('text-anchor', anchor).text(oku);
-  } else {
-    g.append('text').attr('class', 'mid').attr('x', nd.x + nodeW / 2).attr('y', nd.y - 7).attr('text-anchor', 'middle').text(D.midLabel[nd.n] || nd.n);
+  if (nd.col === 1) {
+    g.append('text').attr('class', 'mid').attr('x', nd.x + nodeW / 2).attr('y', nd.y - 8).attr('text-anchor', 'middle').text(nd.n);
+    return;
   }
+  const t = g.append('text').attr('y', nd.ly + 5);
+  if (nd.col === 0) t.attr('x', nd.x - 10).attr('text-anchor', 'end');
+  else t.attr('x', nd.x + nodeW + 10);
+  t.append('tspan').attr('class', 'nm').text(nd.n);
+  t.append('tspan').attr('class', 'am').attr('dx', 6).text(fmt(nd.v / 1e5));
 });
 document.body.dataset.ready = '1';
 }</script>

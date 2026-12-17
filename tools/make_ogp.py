@@ -2,8 +2,10 @@
 
 index.html を開いてページと同じ計算結果（お金の流れ・総額）を取り出し、
 tools/ogp_template.html に差し込んで 1200×630（2倍の解像度）で画像にする。
-使い方: python3 tools/make_ogp.py   （playwright が必要）
+使い方: python3 tools/make_ogp.py [--no-stats] [--out パス]   （playwright が必要）
+  --no-stats  右上の数字（予算の総額・区民1人あたり）を入れない
 """
+import argparse
 import asyncio
 import json
 import pathlib
@@ -73,7 +75,7 @@ def build(r):
             'fundColor': FUND_COLOR, 'leftMain': left_main, 'midLabel': {}}
 
 
-async def render(data):
+async def render(data, out):
     html = (TOOLS / 'ogp_template.html').read_text(encoding='utf-8').replace('__DATA__', json.dumps(data, ensure_ascii=False))
     tmp = TOOLS / '_ogp_build.html'
     tmp.write_text(html, encoding='utf-8')
@@ -86,7 +88,7 @@ async def render(data):
         await pg.wait_for_function("document.body.dataset.ready === '1'", timeout=8000)
         await pg.evaluate('document.fonts.ready')
         await pg.wait_for_timeout(300)
-        await pg.screenshot(path=str(ROOT / 'ogp.jpg'), type='jpeg', quality=90)
+        await pg.screenshot(path=str(out), type='jpeg', quality=90)
         await b.close()
     tmp.unlink()
     if errs:
@@ -94,7 +96,12 @@ async def render(data):
 
 
 if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--no-stats', action='store_true')
+    ap.add_argument('--out', default=str(ROOT / 'ogp.jpg'))
+    a = ap.parse_args()
     d = build(asyncio.run(page_data()))
-    asyncio.run(render(d))
-    print('ogp.jpg を作りました', {k: d['summary'][k] for k in ('total_oku', 'per_capita_man', 'minsei_pct', 'minsei_label')})
+    d['showStats'] = not a.no_stats
+    asyncio.run(render(d, a.out))
+    print(a.out, 'を作りました', {k: d['summary'][k] for k in ('total_oku', 'per_capita_man', 'minsei_pct', 'minsei_label')})
     print('左', d['left'], '右', d['right'])
