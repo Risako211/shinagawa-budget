@@ -346,7 +346,7 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
   <section id="flow" data-section="flow">
     <div class="km-stats">
       <div class="km-card km-stat"><div class="k">一般会計 当初予算</div><div class="v"><span data-draw="s-total2" data-source="c_summary" data-field="total_oku">—</span><small>億円</small></div><div class="s">前年度比 <span data-draw="s-diff2" data-source="c_summary" data-field="diff_oku">—</span>億円</div></div>
-      <div class="km-card km-stat"><div class="k">うち 一般財源（使い道が自由なお金）</div><div class="v"><span data-draw="s-ippan" data-source="c_summary" data-field="ippan_oku">—</span><small>億円</small></div><div class="s">予算全体の <span data-draw="s-ippanpct" data-source="c_summary" data-field="ippan_pct">—</span>%</div></div>
+      <div class="km-card km-stat"><div class="k">うち 一般財源（使い道が原則として限定されないお金）</div><div class="v"><span data-draw="s-ippan" data-source="c_summary" data-field="ippan_oku">—</span><small>億円</small></div><div class="s">予算全体の <span data-draw="s-ippanpct" data-source="c_summary" data-field="ippan_pct">—</span>%</div></div>
       <div class="km-card km-stat"><div class="k">区民1人あたりの予算</div><div class="v"><span data-draw="s-pc" data-source="c_summary" data-field="per_capita_man">—</span><small>万円</small></div><div class="s">人口 <span data-draw="s-pop" data-source="c_summary" data-field="population">—</span>人（<span data-draw="s-popdate" data-source="c_summary" data-field="pop_date">—</span>）</div></div>
       <div class="km-card km-stat"><div class="k">区民1人あたりの特別区税</div><div class="v"><span data-draw="s-tpc" data-source="c_summary" data-field="tax_per_capita_man">—</span><small>万円</small></div><div class="s">特別区税 <span data-draw="s-tax" data-source="c_summary" data-field="tax_oku">—</span>億円</div></div>
     </div>
@@ -354,17 +354,18 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
     <div class="km-flowgrid">
       <div class="km-card">
         <h2 id="sankey">どこから入って、何に使われるか</h2>
-        <p class="km-note">左が収入（歳入）、まん中が使い道の自由度、右が目的別の支出（歳出の款）。四角を押すとその流れだけが強調され、右側に内訳が出ます。</p>
+        <p class="km-note">左が収入（歳入）、まん中が財源の種類（使い道が限定されるかどうか）、右が目的別の支出（歳出の款）。四角を押すとその流れだけが強調され、右側に内訳が出ます。</p>
         <p class="km-swipe">図は横にスクロールできます →</p>
         <div class="km-scroll"><div class="km-sankey" data-draw="sankey" data-source="c_flows">—</div></div>
         <div class="km-legend">
-          <span><span class="sw" data-draw="sw0">—</span>一般財源（使い道が自由）</span>
+          <span><span class="sw" data-draw="sw0">—</span>一般財源（使い道が原則として限定されないお金）</span>
           <span><span class="sw" data-draw="sw1">—</span>国・都の補助金など（使い道が決まっている）</span>
           <span><span class="sw" data-draw="sw3">—</span>その他の特定財源（目的のある基金の取り崩し・使用料など）</span>
           <span><span class="dash"></span>点線の縁は、差額から推計した流れ</span>
           <button class="km-btn km-reset" type="button">全部の流れを見る</button>
         </div>
-        <p class="km-note">令和8年度は、特別区債（区の借金）を予算に入れていません（前年度は64.5億円）。</p>
+        <p class="km-note">この図は予算全体の財源構成を示したもので、個々の税収や収入がどの事業に充てられているかを直接示すものではありません。一部の財源区分は推計です。</p>
+        <p class="km-note">品川区は令和8年度当初予算で、特別区債（区の借金）を計上していません（0円。前年度は64.5億円）。</p>
       </div>
       <aside class="km-card km-panel" aria-live="polite">
         <div data-draw="panel" data-source="exp_kan exp_kou projects rev_kan rev_kou rev_kikin c_flows">—</div>
@@ -373,7 +374,7 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
   </section>
 
   <section id="change" data-section="change" hidden>
-    <p class="km-note">令和7年度当初予算との比較です（どちらも当初予算どうし）。事業ごとの前年度の額は区の資料に載っていないため、増減の理由まではこのページでは確かめられません。分野ごとの主な事業は「お金の流れ」で四角を押すと見られます。</p>
+    <p class="km-note">令和7年度当初予算との比較です（どちらも当初予算どうし）。令和8年度の資料には事業単位の前年度予算額が掲載されていません。本サイトでは年度をまたぐ事業の対応付けを行っていないため、個別事業の増減は比較していません。分野ごとの主な事業は「お金の流れ」で四角を押すと見られます。</p>
     <div class="km-grid2">
       <div class="km-card">
         <h2>支出（目的別の款）の増減</h2>
@@ -450,7 +451,7 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
     <h2>図の読み方</h2>
     <dl>
       <dt>左の列（歳入）</dt><dd>区に入ってくるお金の種類です。主に区民が納める特別区税、東京都と23区で財源をならす特別区交付金（都区財政調整交付金）、消費税のうち地方の取り分である地方消費税交付金、国・都からの補助金、区の貯金（基金）の取り崩しなどがあります。</dd>
-      <dt>まん中の列（財源）</dt><dd>一般財源は使い道が決まっていないお金、それ以外（国・都の補助金、その他の特定財源）は使い道が決まっているお金です。</dd>
+      <dt>まん中の列（財源）</dt><dd>一般財源は使い道が原則として限定されないお金、それ以外（国・都の補助金、その他の特定財源）は使い道が決まっているお金です。</dd>
       <dt>右の列（歳出）</dt><dd>目的別（款）に分けた使い道です。民生費は福祉や子育て、衛生費は健康づくり・環境・ごみ処理、土木費は道路・公園・まちづくり・防災、公債費は借金の返済です。</dd>
     </dl>
 
@@ -458,7 +459,7 @@ body { margin: 0; min-height: 100vh; background: var(--mirai-bg-dashboard); colo
     <ul>
       <li>まん中から右への流れ（款ごとの国都支出金・その他・一般財源）は、「事項別明細書」の総括（歳出）の財源内訳の数字そのままです。</li>
       <li>左からまん中への流れのうち、特別区税・特別区交付金・地方消費税交付金・譲与税や各種交付金は一般財源（ただし交通安全対策特別交付金は、交通安全施設に使うお金なのでその他の特定財源）、国庫支出金と都支出金は国・都の補助金など（特定財源）として扱いました。国庫支出金と都支出金の合計は、総括の「国都支出金」の合計と一致します。</li>
-      <li>予算書には収入ごとの一般財源・特定財源の内訳がないため、次の流れは推計です（図では点線の縁）。基金の取り崩しは、財政調整基金と減債基金を一般財源、それ以外の基金と特別会計からの繰入金をその他の特定財源としました。その他の収入（使用料・繰越金・諸収入など）は、一般財源の合計に足りない分を一般財源、残りをその他の特定財源としました。</li>
+      <li>予算書には収入ごとの一般財源・特定財源の内訳がないため、次の流れは推計です（図では点線の縁）。基金の取り崩しは、財政調整基金と減債基金を一般財源、それ以外の基金と特別会計からの繰入金をその他の特定財源としました。その他の収入（使用料・繰越金・諸収入など）は、一般財源の合計に足りない分を一般財源、残りをその他の特定財源としました。合計は予算書と一致しますが、収入ごとの配分が実際の充て方と同じとは限りません。</li>
       <li>「事業一覧」は、「款別予算等の主な施策」の一般会計の番号付きの事業をすべて拾ったものです（特別会計の事業は含みません）。款ごとの合計は、予算の款の金額と一致します。</li>
       <li>年度途中の補正予算は反映していません。</li>
       <li>区民1人あたりの金額は、住民基本台帳の人口（令和8年4月1日現在、外国人を含む）で割ったものです。</li>
@@ -523,7 +524,7 @@ km.DESC = {
   '議会費': '区議会の運営にかかる経費です。',
   '予備費': '予算を立てたときに予想できなかった支出に備えるお金です。',
   '特別区税': '区民が納める特別区民税（住民税のうち区の分）が中心です。ほかに軽自動車税・特別区たばこ税。',
-  '特別区交付金': '東京都と23区のあいだで、固定資産税や法人住民税などを財源に、区ごとの財源の差をならすために都から配られるお金（都区財政調整交付金）。使い道は自由です。',
+  '特別区交付金': '東京都と23区のあいだで、固定資産税や法人住民税などを財源に、区ごとの財源の差をならすために都から配られるお金（都区財政調整交付金）。使い道は原則として限定されません。',
   '地方消費税交付金': '消費税のうち地方の取り分を、都を通じて人口などに応じて配るお金です。',
   '譲与税・各種交付金': '国や都から区に配られるお金の合計です。国税・都税の一部を配るもの（地方譲与税、利子割・配当割・株式等譲渡所得割交付金など）のほか、減税で減った分を国が補う地方特例交付金、交通反則金をもとにした交通安全対策特別交付金があります。',
   '国庫支出金': '国からの負担金・補助金。事業ごとに使い道が決まっています。',
@@ -532,7 +533,7 @@ km.DESC = {
   '基金の取り崩しなど': '区の貯金（基金）を取り崩して使うお金（繰入金）などです。学校や公共施設の整備のための基金が大きな割合を占めます。',
   'その他の収入': '使用料・手数料、前年度からの繰越金、財産収入、寄附金、貸付金の戻りなどの諸収入です。',
 };
-km.DESC[km.G] = '使い道が決まっていないお金です。特別区税や特別区交付金などがここに集まり、さまざまな事業に配られます。';
+km.DESC[km.G] = '使い道が原則として限定されないお金です。特別区税や特別区交付金などがここに集まり、さまざまな事業に配られます。';
 km.DESC[km.K] = '国や東京都から、特定の事業のために受け取るお金です。';
 km.DESC[km.D] = '学校や道路などの整備のために借りるお金です。';
 km.DESC[km.O] = '目的のある基金の取り崩し、使用料、諸収入など、使い道が決まっているその他のお金です。';
@@ -887,7 +888,7 @@ dash.draw('kawari', (el) => {
   if (d.status !== 'ok') return;
   el.append(km.mk('h2', null, '令和8年度の新規・レベルアップの事業'));
   const nNew = d.data.filter((p) => p.new).length, nUp = d.data.filter((p) => p.up).length;
-  el.append(km.mk('p', 'km-note', `区の資料「款別予算等の主な施策」の一般会計の事業のうち、主な事業内容に ◎（新規）の印がある項目を含む事業は${nNew}件、○（レベルアップ）の印がある項目を含む事業は${nUp}件です。金額の大きい順に並べ、主な事業内容を印の付いたまま載せました。金額は事業全体の額で、新規・レベルアップの部分だけの額ではありません。事業ごとの前年度の額は、この資料には載っていません。`));
+  el.append(km.mk('p', 'km-note', `区の資料「款別予算等の主な施策」の一般会計の事業のうち、主な事業内容に ◎（新規）の印がある項目を含む事業は${nNew}件、○（レベルアップ）の印がある項目を含む事業は${nUp}件です。金額の大きい順に並べ、主な事業内容を印の付いたまま載せました。金額は事業全体の額で、新規・レベルアップの部分だけの額ではありません。令和8年度の資料には事業ごとの前年度の額が載っておらず、このページでは前年度の事業との対応付けをしていないため、事業ごとの増減は比べていません。`));
   const grid = km.mk('div', 'km-grid2');
   [['◎ 新規の項目を含む事業', 'new'], ['○ レベルアップの項目を含む事業', 'up']].forEach(([t, f]) => {
     const box = km.mk('div');
